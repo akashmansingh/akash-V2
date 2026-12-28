@@ -1,69 +1,83 @@
 # Portfolio Website — Akash Mansingh
 
-A dark blueprint-themed personal portfolio built with **React + Vite + Tailwind CSS v4**.
+A dark blueprint-themed personal portfolio built with **React + TypeScript + Vite + Tailwind CSS v4**, with a standalone **Express + TypeScript + Nodemailer** contact API.
 
 ```
-portfolio-website/
-├── frontend/                  # React app (Vite + Tailwind v4)
+akash-V2/
+├── web/                       # React + TypeScript frontend (Vite + Tailwind v4)
 │   ├── index.html
-│   ├── vite.config.js
+│   ├── vite.config.ts
+│   ├── tsconfig.json
+│   ├── tsconfig.app.json
+│   ├── tsconfig.node.json
 │   ├── package.json
 │   └── src/
-│       ├── main.jsx           # entry point
-│       ├── App.jsx            # root component
-│       ├── index.css          # Tailwind import + design tokens
+│       ├── main.tsx
+│       ├── App.tsx
+│       ├── index.css
 │       ├── hooks/
-│       │   └── useReveal.js   # IntersectionObserver scroll reveal hook
+│       │   └── useReveal.ts
 │       └── components/
-│           ├── MeshBackground.jsx
-│           ├── ProgressBar.jsx
-│           ├── Nav.jsx
-│           ├── Hero.jsx
-│           ├── About.jsx
-│           ├── Education.jsx
-│           ├── Skills.jsx
-│           ├── ExperienceWork.jsx
-│           ├── Contact.jsx
-│           ├── Footer.jsx
-│           └── SectionHeader.jsx
-└── backend/                   # Express API (contact form → email)
-    ├── server.js
+│           ├── MeshBackground.tsx
+│           ├── ProgressBar.tsx
+│           ├── Nav.tsx
+│           ├── Hero.tsx
+│           ├── About.tsx
+│           ├── Education.tsx
+│           ├── Skills.tsx
+│           ├── ExperienceWork.tsx
+│           ├── Contact.tsx
+│           ├── Footer.tsx
+│           └── SectionHeader.tsx
+└── client/                    # Express + TypeScript contact API
+    ├── server.ts
+    ├── tsconfig.json
     ├── package.json
     ├── .env.example
-    ├── routes/contact.js
-    └── controllers/contactController.js
+    ├── routes/
+    │   └── contact.ts
+    └── controllers/
+        └── contactController.ts
 ```
 
-## Quick start
+## Quick start (frontend)
 
 ```bash
-cd frontend
+cd web
 npm install
 npm run dev        # http://localhost:5173
 ```
 
-To build for production:
+Type-check, lint, and build:
+
 ```bash
-npm run build      # output goes to frontend/dist/
+npm run typecheck
+npm run lint
+npm run build      # output goes to web/dist/
 ```
 
 ## Deploying the frontend
 
-After `npm run build`, deploy the `frontend/dist/` folder to any static host:
-- **Vercel** — import the repo, set root to `frontend/`, Vite is auto-detected
-- **Netlify** — build command: `npm run build`, publish dir: `frontend/dist`
-- **GitHub Pages** — push `dist/` contents or use the `gh-pages` package
+Deploy `web/dist/` to any static host:
+- **Vercel** — import the repo, set root to `web/`, Vite is auto-detected
+- **Netlify** — build command: `npm run build`, publish dir: `web/dist`
+- **GitHub Pages** — push `dist/` contents or use `gh-pages`
+
+## Contact API (`client/`)
+
+Currently unused while `Contact.tsx` uses a `mailto:` link. See `client/.env.example` for SMTP settings if you wire up a live form.
+
+```bash
+cd client
+npm install
+npm run dev        # tsx watch server.ts
+npm run typecheck  # tsc --noEmit
+npm run build      # compiles to client/dist/
+npm start          # runs node dist/server.js
+```
 
 ## Updating content
 
-All content lives in the component files under `src/components/`. Key spots:
-- **Email** — search `[YOUR EMAIL]` in `Hero.jsx` and `Contact.jsx`, replace with your real address
-- **Projects** — add `<article>` cards in `ExperienceWork.jsx` when you have them
-- **Experience** — same file, replace the `SectionNote` with real entries
-- **Skills** — edit the `groups` array in `Skills.jsx`
-
-## Backend
-
-The `backend/` folder is a small Express server for a future contact form.
-Currently unused since Contact uses a mailto link.
-See `backend/.env.example` for setup if you want to re-add a form later.
+- **Email** — search `[YOUR EMAIL]` in `web/src/components/Hero.tsx` and `web/src/components/Contact.tsx`
+- **Projects / Experience** — edit `web/src/components/ExperienceWork.tsx`
+- **Skills** — edit the `groups` array in `web/src/components/Skills.tsx`
