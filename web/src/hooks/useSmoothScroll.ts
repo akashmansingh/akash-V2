@@ -9,7 +9,7 @@ let lenisInstance: Lenis | null = null
 
 export function scrollToTarget(target: string | number) {
   if (lenisInstance) {
-    lenisInstance.scrollTo(target, { offset: -64, duration: 1.15 })
+    lenisInstance.scrollTo(target, { offset: -72, duration: 1.1 })
     return
   }
   if (typeof target === 'number') {
@@ -18,7 +18,7 @@ export function scrollToTarget(target: string | number) {
   }
   const el = document.querySelector(target)
   if (el) {
-    const top = el.getBoundingClientRect().top + window.scrollY - 64
+    const top = el.getBoundingClientRect().top + window.scrollY - 72
     window.scrollTo({ top, behavior: 'smooth' })
   }
 }
@@ -29,7 +29,7 @@ export function useSmoothScroll() {
     if (reduced) return
 
     const lenis = new Lenis({
-      lerp: 0.08,
+      lerp: 0.085,
       smoothWheel: true,
       wheelMultiplier: 0.95,
     })

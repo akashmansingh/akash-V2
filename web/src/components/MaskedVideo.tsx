@@ -4,26 +4,45 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const PROJECTS = [
+interface ProjectItem {
+  date: string
+  context: string
+  title: string
+  summary: string
+  highlight: string
+  tags: string[]
+  href: string
+}
+
+const PROJECTS: ProjectItem[] = [
   {
-    index: '01',
-    title: 'PROJECT SLOT 01',
-    tag: 'SYSTEMS / RUST',
-    summary: 'Replace with your flagship project description and live/repo link.',
+    date: '2026',
+    context: 'SYSTEMS / RUST',
+    title: 'Project Slot 01 — Replace with Flagship Project',
+    summary:
+      'Summarize the architecture, problem statement, and technical trade-offs of your flagship project here.',
+    highlight: 'Highlight the key benchmark, metric, or core capability in bold white.',
+    tags: ['Rust', 'Systems', 'CLI'],
     href: 'https://github.com/akashmansingh',
   },
   {
-    index: '02',
-    title: 'PROJECT SLOT 02',
-    tag: 'BACKEND / GO',
-    summary: 'Replace with your second project description and architecture highlights.',
+    date: '2026',
+    context: 'BACKEND / INFRASTRUCTURE',
+    title: 'Project Slot 02 — Replace with Backend or Proxy Project',
+    summary:
+      'Describe how the service handles routing, concurrency, or data pipelines end to end.',
+    highlight: 'Call out latency, throughput, or reliability results clearly.',
+    tags: ['Go', 'HTTP/2', 'Networking'],
     href: 'https://github.com/akashmansingh',
   },
   {
-    index: '03',
-    title: 'PROJECT SLOT 03',
-    tag: 'AI / FULL-STACK',
-    summary: 'Replace with your third project description and key metrics.',
+    date: '2025',
+    context: 'FULL-STACK / AI',
+    title: 'Project Slot 03 — Replace with Full-Stack or Retrieval Project',
+    summary:
+      'Explain the user-facing problem, API design, and database or retrieval strategy.',
+    highlight: 'Summarize the measurable improvement or user outcome.',
+    tags: ['TypeScript', 'React', 'PostgreSQL'],
     href: 'https://github.com/akashmansingh',
   },
 ]
@@ -33,7 +52,7 @@ export default function MaskedVideo() {
   const maskRef = useRef<HTMLDivElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
 
-  // Scroll-scrubbed clip-path mask reveal
+  // Scroll-scrubbed clip-path reveal for the motion showcase
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced || !sectionRef.current || !maskRef.current) return
@@ -41,24 +60,37 @@ export default function MaskedVideo() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         maskRef.current,
-        { clipPath: 'inset(16% 12% 16% 12% round 28px)' },
+        { clipPath: 'inset(12% 8% 12% 8% round 22px)' },
         {
           clipPath: 'inset(0% 0% 0% 0% round 0px)',
           ease: 'none',
           scrollTrigger: {
             trigger: maskRef.current,
             start: 'top 88%',
-            end: 'top 18%',
+            end: 'top 22%',
             scrub: true,
           },
         },
       )
+
+      gsap.from('.work-card', {
+        y: 28,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.12,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.work-list',
+          start: 'top 82%',
+          once: true,
+        },
+      })
     }, sectionRef)
 
     return () => ctx.revert()
   }, [])
 
-  // Minimal procedural monochrome wave backdrop (fallback until you add /reel.mp4)
+  // Procedural monochrome signal wave (fallback until you place web/public/reel.mp4)
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
@@ -81,31 +113,31 @@ export default function MaskedVideo() {
     const draw = () => {
       const w = canvas.clientWidth
       const h = canvas.clientHeight
-      context.fillStyle = '#050505'
+      context.fillStyle = '#060608'
       context.fillRect(0, 0, w, h)
 
-      const lines = 22
+      const lines = 18
       for (let i = 0; i < lines; i++) {
         const ratio = i / (lines - 1)
-        const baseY = h * (0.2 + ratio * 0.6)
+        const baseY = h * (0.22 + ratio * 0.56)
         context.beginPath()
         for (let x = 0; x <= w; x += 14) {
           const wave =
-            Math.sin(x * 0.008 + t + i * 0.35) * 24 +
-            Math.cos(x * 0.004 - t * 0.7 + i * 0.2) * 14
+            Math.sin(x * 0.0075 + t + i * 0.32) * 20 +
+            Math.cos(x * 0.0038 - t * 0.65 + i * 0.2) * 12
           const y = baseY + wave
           if (x === 0) context.moveTo(x, y)
           else context.lineTo(x, y)
         }
-        const alpha = 0.08 + Math.sin(ratio * Math.PI) * 0.24
-        context.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`
+        const alpha = 0.12 + Math.sin(ratio * Math.PI) * 0.28
+        context.strokeStyle = `rgba(250, 250, 250, ${alpha.toFixed(3)})`
         context.lineWidth = 1
         context.stroke()
       }
     }
 
     const loop = () => {
-      t += 0.015
+      t += 0.014
       draw()
       raf = requestAnimationFrame(loop)
     }
@@ -122,77 +154,86 @@ export default function MaskedVideo() {
   }, [])
 
   return (
-    <section id="work" ref={sectionRef} className="relative z-10 py-24">
-      <div className="wrap mb-10 flex items-center justify-between">
-        <span className="font-mono-label">04 // MASKED VIDEO · SELECTED WORK</span>
-        <span className="font-mono-label">REEL.01</span>
+    <section id="work" ref={sectionRef} className="relative z-10 py-20 md:py-24">
+      <div className="wrap">
+        <div className="mb-12 flex items-center gap-6">
+          <h2 className="section-heading">Selected work</h2>
+          <span className="flex-1 h-px bg-[var(--color-line)]" aria-hidden="true" />
+        </div>
       </div>
 
-      {/* Masked Video Stage */}
-      <div
-        ref={maskRef}
-        className="relative w-full h-[65vh] min-h-[420px] max-h-[760px] bg-[#050505] overflow-hidden border-y border-[var(--color-line)]"
-      >
-        {/* Procedural dark canvas fallback; place a file at web/public/reel.mp4 and uncomment <video> below */}
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        {/*
-        <video
-          src="/reel.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover opacity-80"
-        />
-        */}
-
-        <div className="relative z-10 h-full wrap flex flex-col justify-between py-10">
-          <div className="flex items-center justify-between">
-            <span className="font-mono-label text-white/80">SHOWREEL // MOTION FRAME</span>
-            <span className="font-mono-label text-white/60">1080P · 60FPS</span>
-          </div>
-          <div className="max-w-xl">
-            <h3
-              className="font-display font-bold text-white leading-tight"
-              style={{ fontSize: 'clamp(1.8rem, 4vw, 3.2rem)' }}
-            >
-              Drop your demo reel in <code className="text-white/75">/public/reel.mp4</code>
-            </h3>
-            <p className="mt-3 text-sm text-[var(--color-ink-soft)]">
-              The clip-path aperture opens smoothly to full bleed as you scroll into view.
+      {/* Masked Video / Demo Stage */}
+      <div className="wrap mb-12">
+        <div
+          ref={maskRef}
+          className="relative w-full h-[46vh] min-h-[300px] max-h-[520px] bg-[#060608] border border-[var(--color-line)] overflow-hidden"
+        >
+          <canvas
+            ref={canvasRef}
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          {/*
+          <video
+            src="/reel.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover opacity-85"
+          />
+          */}
+          <div className="relative z-10 h-full p-6 sm:p-9 flex flex-col justify-between">
+            <div className="flex items-center justify-between font-mono-label text-[var(--color-ink-soft)]">
+              <span>FIG.0 — DEMO REEL</span>
+              <span>/PUBLIC/REEL.MP4</span>
+            </div>
+            <p className="font-serif-display italic text-lg sm:text-xl text-[var(--color-ink-soft)] max-w-lg">
+              Interactive motion preview — drop your own clip in <code className="font-mono text-xs not-italic text-white">/public/reel.mp4</code> anytime.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Clean Monochrome Work Grid */}
-      <div className="wrap mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+      {/* Stacked Editorial Project Cards */}
+      <div className="wrap work-list space-y-6">
         {PROJECTS.map((p) => (
-          <a
-            key={p.index}
-            href={p.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group block p-7 bg-[var(--color-surface)] border border-[var(--color-line)] hover:border-white/50 transition-colors duration-300"
+          <article
+            key={p.title}
+            className="work-card bg-[var(--color-surface)] border border-[var(--color-line)] hover:border-[var(--color-line-strong)] transition-colors duration-200 p-7 sm:p-9"
           >
-            <div className="flex items-center justify-between mb-8">
-              <span className="font-mono-label">{p.index}</span>
-              <span className="font-mono-label text-white/60">{p.tag}</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs mb-3">
+              <span className="text-white font-medium tracking-[0.06em]">{p.date}</span>
+              <span className="text-[var(--color-muted)] tracking-[0.08em]">{p.context}</span>
             </div>
-            <h4 className="font-display text-xl font-bold text-white group-hover:translate-x-1 transition-transform duration-200">
+
+            <h3 className="font-serif-display text-2xl font-medium text-white tracking-[-0.015em]">
               {p.title}
-            </h4>
-            <p className="mt-3 text-sm text-[var(--color-muted)] leading-relaxed">
-              {p.summary}
+            </h3>
+
+            <p className="mt-4 text-[var(--color-ink-soft)] leading-relaxed max-w-3xl">
+              {p.summary}{' '}
+              <strong className="text-white font-medium">{p.highlight}</strong>
             </p>
-            <div className="mt-8 font-mono-label text-white/80 group-hover:text-white">
-              VIEW REPO ↗
+
+            <div className="mt-6 pt-5 border-t border-[var(--color-line)] flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap gap-2">
+                {p.tags.map((tag) => (
+                  <span key={tag} className="tag-pill">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <a
+                href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-xs text-white hover:underline underline-offset-4"
+              >
+                view code ↗
+              </a>
             </div>
-          </a>
+          </article>
         ))}
       </div>
     </section>

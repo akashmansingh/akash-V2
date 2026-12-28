@@ -11,10 +11,10 @@ export default function ThreeBackground() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     const scene = new THREE.Scene()
-    scene.fog = new THREE.FogExp2(0x000000, 0.045)
+    scene.fog = new THREE.FogExp2(0x000000, 0.048)
 
     const camera = new THREE.PerspectiveCamera(
-      55,
+      52,
       window.innerWidth / window.innerHeight,
       0.1,
       100,
@@ -31,40 +31,40 @@ export default function ThreeBackground() {
     renderer.setClearColor(0x000000, 0)
     container.appendChild(renderer.domElement)
 
-    // 1. Monochrome depth particle field
-    const particleCount = 1200
+    // Subtle monochrome depth starfield
+    const particleCount = 1000
     const positions = new Float32Array(particleCount * 3)
     for (let i = 0; i < particleCount; i++) {
       const i3 = i * 3
       positions[i3] = (Math.random() - 0.5) * 34
       positions[i3 + 1] = (Math.random() - 0.5) * 28
-      positions[i3 + 2] = (Math.random() - 0.5) * 24
+      positions[i3 + 2] = (Math.random() - 0.5) * 22
     }
 
     const particleGeo = new THREE.BufferGeometry()
     particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
 
     const particleMat = new THREE.PointsMaterial({
-      color: 0xffffff,
-      size: 0.045,
+      color: 0xe4e4e7,
+      size: 0.042,
       transparent: true,
-      opacity: 0.42,
+      opacity: 0.36,
       depthWrite: false,
     })
 
     const particles = new THREE.Points(particleGeo, particleMat)
     scene.add(particles)
 
-    // 2. Subtle architectural wireframe sphere (depth anchor)
-    const ringGeo = new THREE.IcosahedronGeometry(4.4, 2)
+    // Subtle rotating geometric wireframe
+    const ringGeo = new THREE.IcosahedronGeometry(4.2, 2)
     const ringWire = new THREE.WireframeGeometry(ringGeo)
     const ringMat = new THREE.LineBasicMaterial({
       color: 0xffffff,
       transparent: true,
-      opacity: 0.055,
+      opacity: 0.045,
     })
     const wireframe = new THREE.LineSegments(ringWire, ringMat)
-    wireframe.position.set(2.2, 0, -3.5)
+    wireframe.position.set(0, 0, -4)
     scene.add(wireframe)
 
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
@@ -94,16 +94,16 @@ export default function ThreeBackground() {
       pointer.x += (pointer.tx - pointer.x) * 0.04
       pointer.y += (pointer.ty - pointer.y) * 0.04
 
-      particles.rotation.y = elapsed * 0.018 + scrollProgress * 0.85
-      particles.rotation.x = scrollProgress * 0.35 + pointer.y * 0.08
+      particles.rotation.y = elapsed * 0.015 + scrollProgress * 0.7
+      particles.rotation.x = scrollProgress * 0.25 + pointer.y * 0.06
 
-      wireframe.rotation.y = -elapsed * 0.035 + scrollProgress * 1.6
-      wireframe.rotation.x = elapsed * 0.02 + pointer.y * 0.14
-      wireframe.position.y = -scrollProgress * 2.5
+      wireframe.rotation.y = -elapsed * 0.03 + scrollProgress * 1.4
+      wireframe.rotation.x = elapsed * 0.018 + pointer.y * 0.1
+      wireframe.position.y = -scrollProgress * 2.2
 
-      camera.position.x = pointer.x * 0.65
-      camera.position.y = pointer.y * 0.45
-      camera.position.z = 14 - scrollProgress * 2.2
+      camera.position.x = pointer.x * 0.55
+      camera.position.y = pointer.y * 0.35
+      camera.position.z = 14 - scrollProgress * 2.0
       camera.lookAt(0, 0, 0)
 
       renderer.render(scene, camera)

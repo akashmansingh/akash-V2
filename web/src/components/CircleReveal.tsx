@@ -15,14 +15,14 @@ export default function CircleReveal() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         circleRef.current,
-        { clipPath: 'circle(10% at 50% 50%)' },
+        { clipPath: 'circle(12% at 50% 50%)' },
         {
-          clipPath: 'circle(135% at 50% 50%)',
+          clipPath: 'circle(140% at 50% 50%)',
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
             start: 'top 85%',
-            end: 'top 10%',
+            end: 'top 15%',
             scrub: true,
           },
         },
@@ -33,36 +33,34 @@ export default function CircleReveal() {
   }, [])
 
   return (
-    <section id="contact" ref={sectionRef} className="relative z-10 min-h-[90vh] flex items-stretch">
+    <section id="contact" ref={sectionRef} className="relative z-10 min-h-[75vh] flex items-stretch">
       <div
         ref={circleRef}
-        className="w-full flex flex-col justify-between bg-[#090909] border-t border-[var(--color-line-strong)]"
+        className="w-full flex flex-col justify-between bg-[var(--color-surface)] border-t border-[var(--color-line)]"
       >
-        <div className="wrap pt-24 pb-16 flex-1 flex flex-col justify-center">
-          <span className="font-mono-label mb-6">06 // CIRCLE REVEAL · CONTACT</span>
+        <div className="wrap pt-24 pb-20 flex-1 flex flex-col justify-center">
+          <div className="mb-10 flex items-center gap-6">
+            <h2 className="section-heading">Correspondence</h2>
+            <span className="flex-1 h-px bg-[var(--color-line)]" aria-hidden="true" />
+          </div>
 
-          <h2
-            className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.92] text-white max-w-4xl"
-            style={{ fontSize: 'clamp(2.6rem, 8vw, 6.8rem)' }}
+          <p
+            className="font-serif-display italic font-normal text-white leading-[1.35] max-w-3xl"
+            style={{ fontSize: 'clamp(1.65rem, 3.4vw, 2.65rem)' }}
           >
-            LET&apos;S BUILD
-            <br />
-            <span className="outline-type">SOMETHING REAL.</span>
-          </h2>
-
-          <p className="mt-8 max-w-lg text-[var(--color-ink-soft)] text-base sm:text-lg">
-            Have a role, a system to architect, or a collaboration in mind? Drop an email directly.
+            Open to internships, research collaborations, and good conversations about software,
+            systems, or hardware.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
-              className="btn-mono solid"
+              className="btn-editorial solid"
               href="mailto:[YOUR EMAIL]?subject=Portfolio%20contact&body=Hi%20Akash%2C"
             >
               Send Email ↗
             </a>
             <a
-              className="btn-mono"
+              className="btn-editorial"
               href="https://github.com/akashmansingh"
               target="_blank"
               rel="noopener noreferrer"
@@ -70,7 +68,7 @@ export default function CircleReveal() {
               GitHub
             </a>
             <a
-              className="btn-mono"
+              className="btn-editorial"
               href="https://www.linkedin.com/in/akash-mansingh-6092342b4"
               target="_blank"
               rel="noopener noreferrer"
@@ -81,8 +79,8 @@ export default function CircleReveal() {
         </div>
 
         <footer className="border-t border-[var(--color-line)] py-7">
-          <div className="wrap flex flex-wrap items-center justify-between gap-4 font-mono-label">
-            <span>© {new Date().getFullYear()} AKASH MANSINGH</span>
+          <div className="wrap flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-[var(--color-muted)]">
+            <span>© {new Date().getFullYear()} Akash Mansingh</span>
             <span>[your.email@example.com]</span>
           </div>
         </footer>

@@ -15,19 +15,19 @@ export default function Hero() {
 
     const ctx = gsap.context(() => {
       gsap.from('.hero-stagger', {
-        y: 36,
+        y: 26,
         opacity: 0,
-        duration: 0.9,
-        stagger: 0.1,
+        duration: 0.85,
+        stagger: 0.09,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
       })
 
       gsap.to(frameRef.current, {
-        scale: 0.88,
-        y: -30,
-        borderRadius: 28,
-        opacity: 0.25,
+        scale: 0.91,
+        y: -24,
+        borderRadius: 24,
+        opacity: 0.35,
         ease: 'none',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -45,49 +45,70 @@ export default function Hero() {
     <header
       id="top"
       ref={sectionRef}
-      className="relative z-10 min-h-screen flex items-center pt-24 pb-12"
+      className="relative z-10 min-h-[92vh] flex items-center pt-24 pb-12"
     >
       <div
         ref={frameRef}
-        className="w-full min-h-[calc(100vh-6rem)] flex flex-col justify-between border border-transparent will-change-transform"
-        style={{ background: 'rgba(0, 0, 0, 0.35)' }}
+        className="w-full will-change-transform py-16 md:py-24"
+        style={{ background: 'rgba(0, 0, 0, 0.28)' }}
       >
-        <div className="wrap pt-10 flex items-center justify-between gap-4">
-          <span className="hero-stagger font-mono-label">
-            00 // PORTFOLIO — 2026
-          </span>
-          <span className="hero-stagger font-mono-label hidden sm:inline">
-            VELLORE, IN · B.TECH EIE
-          </span>
-        </div>
-
-        <div className="wrap my-auto py-16">
-          <p className="hero-stagger font-mono-label text-[var(--color-ink-soft)] mb-6">
-            SYSTEMS · FULL-STACK · EMBEDDED
+        <div className="wrap flex flex-col items-center text-center">
+          <p className="hero-stagger font-mono-label text-[var(--color-muted)] mb-5">
+            VELLORE INSTITUTE OF TECHNOLOGY · ELECTRONICS &amp; INSTRUMENTATION &apos;25–&apos;29
           </p>
+
           <h1
-            className="hero-stagger font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.88] text-white"
-            style={{ fontSize: 'clamp(3.2rem, 11vw, 9.5rem)' }}
+            className="hero-stagger font-serif-display font-medium tracking-[-0.03em] leading-[1.02] text-white"
+            style={{ fontSize: 'clamp(3.1rem, 7.2vw, 5.6rem)' }}
           >
-            AKASH
-            <br />
-            <span className="outline-type">MANSINGH</span>
+            Akash Mansingh
           </h1>
-          <p className="hero-stagger mt-8 max-w-xl text-base sm:text-lg text-[var(--color-ink-soft)]">
-            Building high-leverage software, APIs, and hardware-adjacent tools.
-            Focused on clean architecture, speed, and interfaces that feel alive.
+
+          <p className="hero-stagger mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-[var(--color-ink-soft)]">
+            I take messy, open-ended engineering problems and turn them into{' '}
+            <strong className="text-white font-medium">
+              full-stack systems, APIs, and hardware-adjacent tools
+            </strong>{' '}
+            — focused on clean architecture, speed, and reliability.
           </p>
 
-          <div className="hero-stagger mt-10 flex flex-wrap items-center gap-4">
+          <div className="hero-stagger mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-xs sm:text-sm text-[var(--color-ink-soft)]">
+            <a
+              href="mailto:[YOUR EMAIL]"
+              className="hover:text-white transition-colors"
+            >
+              [your.email@example.com]
+            </a>
+            <span className="text-[var(--color-line-strong)]" aria-hidden="true">/</span>
+            <a
+              href="https://github.com/akashmansingh"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              github.com/akashmansingh
+            </a>
+            <span className="text-[var(--color-line-strong)]" aria-hidden="true">/</span>
+            <a
+              href="https://www.linkedin.com/in/akash-mansingh-6092342b4"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              linkedin.com/in/akash-mansingh
+            </a>
+          </div>
+
+          <div className="hero-stagger mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
               href="#work"
               onClick={(e) => {
                 e.preventDefault()
                 scrollToTarget('#work')
               }}
-              className="btn-mono solid"
+              className="btn-editorial solid"
             >
-              Selected Work
+              View Selected Work ↓
             </a>
             <a
               href="#contact"
@@ -95,16 +116,11 @@ export default function Hero() {
                 e.preventDefault()
                 scrollToTarget('#contact')
               }}
-              className="btn-mono"
+              className="btn-editorial"
             >
-              Get in touch
+              Get in Touch
             </a>
           </div>
-        </div>
-
-        <div className="wrap pb-8 flex items-center justify-between border-t border-[var(--color-line)] pt-5">
-          <span className="font-mono-label">STATUS: AVAILABLE FOR ROLES</span>
-          <span className="font-mono-label">[SCROLL TO EXPLORE ↓]</span>
         </div>
       </div>
     </header>

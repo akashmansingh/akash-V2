@@ -4,17 +4,68 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const LOGOS = [
+const MARQUEE_ITEMS = [
   'PYTHON',
   'TYPESCRIPT',
   'RUST',
   'GO',
+  'C++',
   'REACT',
-  'THREE.JS',
   'NODE.JS',
   'POSTGRESQL',
-  'C++',
+  'THREE.JS',
   'DOCKER',
+]
+
+interface SkillChip {
+  label: string
+  variant?: 'primary' | 'default' | 'familiar'
+}
+
+interface SkillRow {
+  category: string
+  items: SkillChip[]
+}
+
+const SKILL_ROWS: SkillRow[] = [
+  {
+    category: 'LANGUAGES',
+    items: [
+      { label: 'Python (primary)', variant: 'primary' },
+      { label: 'TypeScript', variant: 'default' },
+      { label: 'C++', variant: 'default' },
+      { label: 'Go', variant: 'default' },
+      { label: 'Rust (familiar)', variant: 'familiar' },
+    ],
+  },
+  {
+    category: 'FRAMEWORKS',
+    items: [
+      { label: 'React' },
+      { label: 'Node.js' },
+      { label: 'Express' },
+      { label: 'REST APIs' },
+      { label: 'Three.js' },
+    ],
+  },
+  {
+    category: 'DATA & SYSTEMS',
+    items: [
+      { label: 'PostgreSQL' },
+      { label: 'Pandas' },
+      { label: 'NumPy' },
+      { label: 'Matplotlib' },
+    ],
+  },
+  {
+    category: 'TOOLS',
+    items: [
+      { label: 'Git & GitHub' },
+      { label: 'Docker' },
+      { label: 'Linux' },
+      { label: 'VS Code' },
+    ],
+  },
 ]
 
 export default function LogoSwipe() {
@@ -30,7 +81,7 @@ export default function LogoSwipe() {
         shiftRef.current,
         { xPercent: 0 },
         {
-          xPercent: -12,
+          xPercent: -10,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -45,33 +96,58 @@ export default function LogoSwipe() {
     return () => ctx.revert()
   }, [])
 
-  const items = [...LOGOS, ...LOGOS]
+  const marquee = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS]
 
   return (
-    <section
-      id="stack"
-      ref={sectionRef}
-      className="relative z-10 py-14 border-b border-[var(--color-line)] bg-black/80 overflow-hidden"
-      aria-label="Technology stack"
-    >
-      <div className="wrap mb-8 flex items-center justify-between">
-        <span className="font-mono-label">02 // LOGO SWIPE · CORE STACK</span>
-        <span className="font-mono-label">TOOLS &amp; LANGUAGES</span>
-      </div>
+    <section id="skills" ref={sectionRef} className="relative z-10 py-20 md:py-24">
+      <div className="wrap">
+        <div className="mb-10 flex items-center gap-6">
+          <h2 className="section-heading">Skills</h2>
+          <span className="flex-1 h-px bg-[var(--color-line)]" aria-hidden="true" />
+        </div>
 
-      <div ref={shiftRef} className="will-change-transform">
-        <div className="swipe-track">
-          {items.map((name, idx) => (
+        {/* Structured Skills Table */}
+        <div className="divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
+          {SKILL_ROWS.map((row) => (
             <div
-              key={`${name}-${idx}`}
-              className="flex items-center gap-10 px-8 py-4 border-r border-[var(--color-line)]"
+              key={row.category}
+              className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center"
             >
-              <span className="w-2 h-2 rounded-full bg-white/40 inline-block" aria-hidden="true" />
-              <span className="font-display text-2xl sm:text-3xl font-bold tracking-[0.06em] text-white/85 hover:text-white transition-colors">
-                {name}
-              </span>
+              <span className="sm:col-span-3 font-mono-label">{row.category}</span>
+              <div className="sm:col-span-9 flex flex-wrap gap-2.5">
+                {row.items.map(({ label, variant }) => (
+                  <span
+                    key={label}
+                    className={`tag-pill${variant === 'primary' ? ' primary' : ''}${variant === 'familiar' ? ' familiar' : ''}`}
+                  >
+                    {label}
+                  </span>
+                ))}
+              </div>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* Subtle Logo Swipe Band */}
+      <div
+        className="mt-14 py-5 border-y border-[var(--color-line)] bg-[var(--color-surface)] overflow-hidden"
+        aria-hidden="true"
+      >
+        <div ref={shiftRef} className="will-change-transform">
+          <div className="swipe-track">
+            {marquee.map((name, idx) => (
+              <div
+                key={`${name}-${idx}`}
+                className="flex items-center gap-8 px-7 border-r border-[var(--color-line)]"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-muted)] inline-block" />
+                <span className="font-mono text-sm tracking-[0.14em] text-[var(--color-ink-soft)]">
+                  {name}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
