@@ -1,30 +1,32 @@
-import MeshBackground from './components/MeshBackground'
+import { useSmoothScroll } from './hooks/useSmoothScroll'
 import ProgressBar from './components/ProgressBar'
+import ThreeBackground from './components/ThreeBackground'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import About from './components/About'
-import Education from './components/Education'
-import Skills from './components/Skills'
-import { Experience, Work } from './components/ExperienceWork'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
+import ExpandingFrame from './components/ExpandingFrame'
+import LogoSwipe from './components/LogoSwipe'
+import OversizedType from './components/OversizedType'
+import MaskedVideo from './components/MaskedVideo'
+import SlidingWordmark from './components/SlidingWordmark'
+import CircleReveal from './components/CircleReveal'
 
 export default function App() {
+  useSmoothScroll()
+
   return (
     <>
       <ProgressBar />
-      <MeshBackground />
+      <ThreeBackground />
       <Nav />
       <Hero />
       <main>
-        <About />
-        <Education />
-        <Skills />
-        <Experience />
-        <Work />
-        <Contact />
+        <ExpandingFrame />
+        <LogoSwipe />
+        <OversizedType />
+        <MaskedVideo />
+        <SlidingWordmark />
+        <CircleReveal />
       </main>
-      <Footer />
     </>
   )
 }

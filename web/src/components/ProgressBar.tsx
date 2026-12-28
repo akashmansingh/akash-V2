@@ -16,8 +16,8 @@ export default function ProgressBar() {
   return (
     <div
       aria-hidden="true"
-      className="fixed top-0 left-0 h-[2px] transition-[width] duration-75 linear"
-      style={{ width: `${width}%`, backgroundColor: 'var(--color-stamp)', zIndex: 60 }}
+      className="fixed top-0 left-0 h-[1px] bg-white z-[70] pointer-events-none"
+      style={{ width: `${width}%` }}
     />
   )
 }
