@@ -5,7 +5,7 @@ import Nav from './components/Nav'
 import Hero from './components/Hero'
 import ExpandingFrame from './components/ExpandingFrame'
 import ExperienceSection from './components/ExperienceSection'
-import MaskedVideo from './components/MaskedVideo'
+import WorkSection from './components/WorkSection'
 import LogoSwipe from './components/LogoSwipe'
 import EducationSection from './components/EducationSection'
 import CircleReveal from './components/CircleReveal'
@@ -22,7 +22,7 @@ export default function App() {
       <main>
         <ExpandingFrame />
         <ExperienceSection />
-        <MaskedVideo />
+        <WorkSection />
         <LogoSwipe />
         <EducationSection />
         <CircleReveal />

@@ -6,25 +6,8 @@ const EDUCATION = [
   },
   {
     period: '2016–24',
-    degree: 'High School Diploma (CBSE)',
-    place: 'Delhi Public School, Ruby Park, Kolkata',
-  },
-]
-
-const BEYOND = [
-  {
-    title: 'Systems & hardware',
-    body: 'Enthusiast in low-level systems, APIs, and embedded electronics — I like knowing how things actually run underneath.',
-  },
-  {
-
-    title: 'Problem solving',
-    body: 'Practicing algorithms, clean systems design, and fast debugging across Python, C++, TypeScript, and Go.',
-  },
-  {
-
-    title: 'Interactive web',
-    body: 'Exploring WebGL, Three.js, and scroll-driven interfaces that feel responsive without sacrificing readability.',
+    degree: 'Higher Secondary Education, CBSE (PCM with Biology)',
+    place: 'Delhi Public School, Ruby Park, Kolkata, West Bengal',
   },
 ]
 
@@ -54,31 +37,6 @@ export default function EducationSection() {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Beyond the syllabus */}
-        <div className="mt-20">
-          <div className="mb-10 flex items-center gap-6">
-            <h2 className="section-heading">What I Focus on</h2>
-            <span className="flex-1 h-px bg-[var(--color-line)]" aria-hidden="true" />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {BEYOND.map((card) => (
-              <div
-                key={card.title}
-                className="bg-[var(--color-surface)] border border-[var(--color-line)] hover:border-[var(--color-line-strong)] transition-colors duration-200 p-6"
-              >
-                <span className="font-mono text-xs text-white">{card.code}</span>
-                <h3 className="mt-3 font-serif-display text-xl font-medium text-white">
-                  {card.title}
-                </h3>
-                <p className="mt-3 text-sm text-[var(--color-ink-soft)] leading-relaxed">
-                  {card.body}
-                </p>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>

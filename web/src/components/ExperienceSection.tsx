@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-interface ExperienceItem {
+interface InvolvementItem {
   period: string
   org: string
   role: string
@@ -13,15 +13,25 @@ interface ExperienceItem {
   tags: string[]
 }
 
-const EXPERIENCES: ExperienceItem[] = [
+const INVOLVEMENTS: InvolvementItem[] = [
   {
-    period: '2025 — PRESENT',
-    org: 'VIT VELLORE · INDEPENDENT & RESEARCH',
-    role: 'Systems & Full-Stack Builder (Editable Slot)',
+    period: 'JAN 2026 — PRESENT',
+    org: 'IEEE COMPUTER SOCIETY STUDENT CHAPTER · VIT VELLORE',
+    role: 'Core Committee Member',
     summary:
-      'Replace this card with your internship, club, or research role. Describe the core problem you worked on and the technical stack you owned.',
-    highlight: 'Key outcome or measurable impact goes here in crisp white.',
-    tags: ['TypeScript', 'Node.js', 'Systems', 'Embedded'],
+      'Contribute to publicity and marketing, event planning and coordination, and outreach and sponsorship activities. ',
+    highlight:
+      'Also jump into chapter internal hackathons, collaborating with peers on project development and problem-solving.',
+    tags: ['Community', 'Event Coordination', 'Hackathons', 'Outreach'],
+  },
+  {
+    period: 'OCT 2026 — PRESENT',
+    org: 'JUVENILE CARE · VIT VELLORE',
+    role: 'Junior Core',
+    summary:
+      'Participate in student-led community initiatives and engage with social impact activities. ',
+    highlight: 'Working with peers to give back beyond the codebase.',
+    tags: ['Social Impact', 'Community Initiatives'],
   },
 ]
 
@@ -58,11 +68,15 @@ export default function ExperienceSection() {
           <span className="flex-1 h-px bg-[var(--color-line)]" aria-hidden="true" />
         </div>
 
+        <p className="font-serif-display italic text-lg sm:text-xl text-[var(--color-ink-soft)] max-w-3xl mb-12">
+          No work experience yet :( — currently stockpiling projects, shipping code, and patiently waiting for my first offer letter. It&apos;ll happen soon. Definitely soon 😉
+        </p>
+
         <div className="space-y-6">
-          {EXPERIENCES.map((item) => (
+          {INVOLVEMENTS.map((item) => (
             <article
               key={item.role}
-              className="exp-card bg-[var(--color-surface)] border border-[var(--color-line)] hover:border-[var(--color-line-strong)] transition-colors duration-200 p-7 sm:p-9"
+              className="involve-card bg-[var(--color-surface)] border border-[var(--color-line)] hover:border-[var(--color-line-strong)] transition-colors duration-200 p-7 sm:p-9"
             >
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs mb-3">
                 <span className="text-white font-medium tracking-[0.06em]">{item.period}</span>
@@ -74,7 +88,7 @@ export default function ExperienceSection() {
               </h3>
 
               <p className="mt-4 text-[var(--color-ink-soft)] leading-relaxed max-w-3xl">
-                {item.summary}{' '}
+                {item.summary}
                 <strong className="text-white font-medium">{item.highlight}</strong>
               </p>
 
