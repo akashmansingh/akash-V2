@@ -1,9 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap } from '../lib/gsap'
+import ContactForm from './ContactForm'
 
 export default function CircleReveal() {
   const sectionRef = useRef<HTMLElement | null>(null)
   const circleRef = useRef<HTMLDivElement | null>(null)
+  const [formOpen, setFormOpen] = useState(false)
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -49,12 +51,15 @@ export default function CircleReveal() {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a
+            <button
+              type="button"
               className="btn-editorial solid"
-              href="mailto:akashmansingh2006@gmail.com?subject=Portfolio%20contact&body=Hi%20Akash%2C"
+              onClick={() => setFormOpen((open) => !open)}
+              aria-expanded={formOpen}
+              aria-controls="contact-form"
             >
               Send Email ↗
-            </a>
+            </button>
             <a
               className="btn-editorial"
               href="https://github.com/akashmansingh"
@@ -72,12 +77,19 @@ export default function CircleReveal() {
               LinkedIn
             </a>
           </div>
+
+          {formOpen && <ContactForm onClose={() => setFormOpen(false)} />}
         </div>
 
         <footer className="border-t border-[var(--color-line)] py-7">
           <div className="wrap flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-[var(--color-muted)]">
             <span>© {new Date().getFullYear()} Akash Mansingh</span>
-            <span>akashmansingh2006@gmail.com</span>
+            <a
+              href="mailto:akashmansingh2006@gmail.com"
+              className="hover:text-white transition-colors"
+            >
+              akashmansingh2006@gmail.com
+            </a>
           </div>
         </footer>
       </div>
