@@ -64,7 +64,7 @@ export default function Nav() {
           onClick={(e) => handleLink(e, '#top')}
           className="font-serif-display italic text-lg font-medium text-white tracking-[-0.01em]"
         >
-          A. Mansingh
+          Akash Mansingh
         </a>
 
         <ul className="hidden md:flex items-center gap-7 list-none">

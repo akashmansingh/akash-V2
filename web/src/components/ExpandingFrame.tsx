@@ -5,11 +5,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 const metaRows = [
-  { k: 'based in', v: 'Vellore, TN' },
+  { k: 'based in', v: 'Vellore, Tamil Nadu · Hyderabad, Telangana' },
   { k: 'studying', v: 'B.Tech EIE, VIT Vellore' },
-  { k: 'focus', v: 'Full-Stack · Systems · Embedded' },
-  { k: 'codes in', v: 'Python · TypeScript · C++ · Go · Rust' },
-  { k: 'status', v: 'Open to Internships' },
+  { k: 'focus', v: 'Backend · AI/ML · Systems Programming' },
+  { k: 'codes in', v: 'Python · C++ · Go · Rust' },
+  { k: 'status', v: 'Open to Internships and Collaborations' },
 ]
 
 export default function ExpandingFrame() {
@@ -56,14 +56,14 @@ export default function ExpandingFrame() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
             <div className="md:col-span-7 space-y-5 text-[var(--color-ink-soft)] text-base leading-relaxed">
               <p>
-                I&apos;m a second-year Electronics and Instrumentation student at VIT Vellore with a
-                strong software and systems background. I build projects end to end—from backend
-                architecture and low-level tooling through to clean, responsive interfaces.
+                Hey all, I am Akash. Though I pursue my degree in the field of Electronics and Instrumentation, my areas of interest are primarily in Backend Engineering and AI/ML.
+                I create projects to understand workflows and architectures used in codebases. 
+                Beyond academics,being a Core Committee Member of the IEEE-Computer Society Student Chapter
+                I have contributed to publicity,marketing and sponsorships.I'm also a part of Juvenile Care as a Junior Core member.
               </p>
               <p>
-                Right now I&apos;m focused on full-stack web engineering, APIs, and embedded
-                systems, and I&apos;m looking for internships and collaborations where I can ship
-                real production work.
+                Outside development, I practice competitive programming on LeetCode and Codeforces.
+                I am actively looking for internships and opportunities.
               </p>
             </div>
 

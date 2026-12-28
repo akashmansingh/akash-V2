@@ -40,7 +40,7 @@ export default function CircleReveal() {
       >
         <div className="wrap pt-24 pb-20 flex-1 flex flex-col justify-center">
           <div className="mb-10 flex items-center gap-6">
-            <h2 className="section-heading">Correspondence</h2>
+            <h2 className="section-heading">Contact</h2>
             <span className="flex-1 h-px bg-[var(--color-line)]" aria-hidden="true" />
           </div>
 
@@ -48,14 +48,13 @@ export default function CircleReveal() {
             className="font-serif-display italic font-normal text-white leading-[1.35] max-w-3xl"
             style={{ fontSize: 'clamp(1.65rem, 3.4vw, 2.65rem)' }}
           >
-            Open to internships, research collaborations, and good conversations about software,
-            systems, or hardware.
+            Open to internships, research collaborations and other opportunities.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
               className="btn-editorial solid"
-              href="mailto:[YOUR EMAIL]?subject=Portfolio%20contact&body=Hi%20Akash%2C"
+              href="mailto:[akashmansingh2006@gmail.com]?subject=Portfolio%20contact&body=Hi%20Akash%2C"
             >
               Send Email ↗
             </a>
@@ -81,7 +80,7 @@ export default function CircleReveal() {
         <footer className="border-t border-[var(--color-line)] py-7">
           <div className="wrap flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-[var(--color-muted)]">
             <span>© {new Date().getFullYear()} Akash Mansingh</span>
-            <span>[your.email@example.com]</span>
+            <span>[akashmansingh2006@gmail.com]</span>
           </div>
         </footer>
       </div>

@@ -13,17 +13,16 @@ const EDUCATION = [
 
 const BEYOND = [
   {
-    code: '[SYS]',
     title: 'Systems & hardware',
     body: 'Enthusiast in low-level systems, APIs, and embedded electronics — I like knowing how things actually run underneath.',
   },
   {
-    code: '</>',
+
     title: 'Problem solving',
     body: 'Practicing algorithms, clean systems design, and fast debugging across Python, C++, TypeScript, and Go.',
   },
   {
-    code: '[3D]',
+
     title: 'Interactive web',
     body: 'Exploring WebGL, Three.js, and scroll-driven interfaces that feel responsive without sacrificing readability.',
   },
@@ -60,7 +59,7 @@ export default function EducationSection() {
         {/* Beyond the syllabus */}
         <div className="mt-20">
           <div className="mb-10 flex items-center gap-6">
-            <h2 className="section-heading">Beyond the syllabus</h2>
+            <h2 className="section-heading">What I Focus on</h2>
             <span className="flex-1 h-px bg-[var(--color-line)]" aria-hidden="true" />
           </div>
 

@@ -54,7 +54,7 @@ export default function Hero() {
       >
         <div className="wrap flex flex-col items-center text-center">
           <p className="hero-stagger font-mono-label text-[var(--color-muted)] mb-5">
-            VELLORE INSTITUTE OF TECHNOLOGY · ELECTRONICS &amp; INSTRUMENTATION &apos;25–&apos;29
+            VELLORE INSTITUTE OF TECHNOLOGY · ELECTRONICS &amp; INSTRUMENTATION &apos;2025–&apos;2029
           </p>
 
           <h1
@@ -65,11 +65,11 @@ export default function Hero() {
           </h1>
 
           <p className="hero-stagger mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-[var(--color-ink-soft)]">
-            I take messy, open-ended engineering problems and turn them into{' '}
+            Well I do like solving problems yet the main thing I believe is breaking down an issue into pieces so as to understand it well before implementing a solution{' '}
             <strong className="text-white font-medium">
-              full-stack systems, APIs, and hardware-adjacent tools
+              because from an user perspective when we are able to see and reproduce the exact problem then only it can be solved 
             </strong>{' '}
-            — focused on clean architecture, speed, and reliability.
+            — while being focused on clean architecture, speed, and reliability.
           </p>
 
           <div className="hero-stagger mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-xs sm:text-sm text-[var(--color-ink-soft)]">
@@ -77,7 +77,7 @@ export default function Hero() {
               href="mailto:[YOUR EMAIL]"
               className="hover:text-white transition-colors"
             >
-              [your.email@example.com]
+              akashmansingh2006@gmail.com
             </a>
             <span className="text-[var(--color-line-strong)]" aria-hidden="true">/</span>
             <a
