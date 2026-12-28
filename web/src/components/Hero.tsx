@@ -1,9 +1,6 @@
 import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { gsap } from '../lib/gsap'
 import { scrollToTarget } from '../hooks/useSmoothScroll'
-
-gsap.registerPlugin(ScrollTrigger)
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement | null>(null)
@@ -74,7 +71,7 @@ export default function Hero() {
 
           <div className="hero-stagger mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-xs sm:text-sm text-[var(--color-ink-soft)]">
             <a
-              href="mailto:[YOUR EMAIL]"
+              href="mailto:akashmansingh2006@gmail.com"
               className="hover:text-white transition-colors"
             >
               akashmansingh2006@gmail.com
@@ -95,7 +92,7 @@ export default function Hero() {
               rel="noopener noreferrer"
               className="hover:text-white transition-colors"
             >
-              linkedin.com/in/akash-mansingh
+              linkedin.com/in/akash-mansingh-6092342b4
             </a>
           </div>
 

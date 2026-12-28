@@ -1,46 +1,43 @@
 # Portfolio Website — Akash Mansingh
 
-A dark blueprint-themed personal portfolio built with **React + TypeScript + Vite + Tailwind CSS v4**, with a standalone **Express + TypeScript + Nodemailer** contact API.
+A pitch-black editorial personal portfolio built with **React 19 + TypeScript + Vite 8 + Tailwind CSS v4**, with Lenis smooth scrolling, GSAP ScrollTrigger framing, and a Three.js background. An optional **Express + TypeScript + Nodemailer** contact API lives in `client/` (not wired to the frontend).
 
 ```
 akash-V2/
-├── web/                       # React + TypeScript frontend (Vite + Tailwind v4)
+├── vercel.json                # Vercel production build + cache/security headers
+├── web/                       # Production frontend
 │   ├── index.html
 │   ├── vite.config.ts
-│   ├── tsconfig.json
-│   ├── tsconfig.app.json
-│   ├── tsconfig.node.json
+│   ├── tsconfig*.json
 │   ├── package.json
 │   └── src/
 │       ├── main.tsx
 │       ├── App.tsx
 │       ├── index.css
+│       ├── lib/gsap.ts        # single GSAP + ScrollTrigger registration
 │       ├── hooks/
-│       │   └── useReveal.ts
+│       │   └── useSmoothScroll.ts
 │       └── components/
-│           ├── MeshBackground.tsx
 │           ├── ProgressBar.tsx
+│           ├── ThreeBackground.tsx
 │           ├── Nav.tsx
 │           ├── Hero.tsx
-│           ├── About.tsx
-│           ├── Education.tsx
-│           ├── Skills.tsx
-│           ├── ExperienceWork.tsx
-│           ├── Contact.tsx
-│           ├── Footer.tsx
-│           └── SectionHeader.tsx
-└── client/                    # Express + TypeScript contact API
+│           ├── ExpandingFrame.tsx
+│           ├── ExperienceSection.tsx
+│           ├── WorkSection.tsx
+│           ├── LogoSwipe.tsx
+│           ├── EducationSection.tsx
+│           └── CircleReveal.tsx
+└── client/                    # Optional Express + TypeScript contact API
     ├── server.ts
     ├── tsconfig.json
     ├── package.json
     ├── .env.example
-    ├── routes/
-    │   └── contact.ts
-    └── controllers/
-        └── contactController.ts
+    ├── routes/contact.ts
+    └── controllers/contactController.ts
 ```
 
-## Quick start (frontend)
+## Development
 
 ```bash
 cd web
@@ -48,24 +45,35 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-Type-check, lint, and build:
+## Production build
 
 ```bash
-npm run typecheck
-npm run lint
-npm run build      # output goes to web/dist/
+npm --prefix web ci
+npm --prefix web run build    # type-check + minified production bundle in web/dist/
+npm --prefix web run preview  # locally preview the production build
 ```
 
-## Deploying the frontend
+Useful checks: `npm --prefix web run typecheck` and `npm --prefix web run lint`.
 
-Deploy `web/dist/` to any static host:
-- **Vercel** — import the repo, set root to `web/`, Vite is auto-detected
-- **Netlify** — build command: `npm run build`, publish dir: `web/dist`
-- **GitHub Pages** — push `dist/` contents or use `gh-pages`
+## Deploying to Vercel
+
+Import the repository with the **Root Directory left at the repository root** — `vercel.json` configures everything:
+
+- Install: `npm --prefix web ci`
+- Build: `npm --prefix web run build` (production React build)
+- Output: `web/dist`
+- Immutable caching for hashed assets and basic security headers (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`)
+
+## Updating content
+
+- **Contact / email** — `web/src/components/Hero.tsx` and `web/src/components/CircleReveal.tsx`
+- **Skills** — `SKILL_ROWS` and `MARQUEE_ITEMS` in `web/src/components/LogoSwipe.tsx`
+- **Projects** — `PROJECTS` in `web/src/components/WorkSection.tsx`
+- **Experience / involvement** — `INVOLVEMENTS` in `web/src/components/ExperienceSection.tsx`
 
 ## Contact API (`client/`)
 
-Currently unused while `Contact.tsx` uses a `mailto:` link. See `client/.env.example` for SMTP settings if you wire up a live form.
+Unused while the site uses `mailto:` links. See `client/.env.example` for SMTP settings if you wire up a live form later.
 
 ```bash
 cd client
@@ -73,11 +81,5 @@ npm install
 npm run dev        # tsx watch server.ts
 npm run typecheck  # tsc --noEmit
 npm run build      # compiles to client/dist/
-npm start          # runs node dist/server.js
+npm start          # node dist/server.js
 ```
-
-## Updating content
-
-- **Email** — search `[YOUR EMAIL]` in `web/src/components/Hero.tsx` and `web/src/components/Contact.tsx`
-- **Projects / Experience** — edit `web/src/components/ExperienceWork.tsx`
-- **Skills** — edit the `groups` array in `web/src/components/Skills.tsx`

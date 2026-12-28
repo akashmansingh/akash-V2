@@ -1,8 +1,5 @@
 import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import { gsap } from '../lib/gsap'
 
 export default function CircleReveal() {
   const sectionRef = useRef<HTMLElement | null>(null)
@@ -54,7 +51,7 @@ export default function CircleReveal() {
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
               className="btn-editorial solid"
-              href="mailto:[akashmansingh2006@gmail.com]?subject=Portfolio%20contact&body=Hi%20Akash%2C"
+              href="mailto:akashmansingh2006@gmail.com?subject=Portfolio%20contact&body=Hi%20Akash%2C"
             >
               Send Email ↗
             </a>
@@ -80,7 +77,7 @@ export default function CircleReveal() {
         <footer className="border-t border-[var(--color-line)] py-7">
           <div className="wrap flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-[var(--color-muted)]">
             <span>© {new Date().getFullYear()} Akash Mansingh</span>
-            <span>[akashmansingh2006@gmail.com]</span>
+            <span>akashmansingh2006@gmail.com</span>
           </div>
         </footer>
       </div>

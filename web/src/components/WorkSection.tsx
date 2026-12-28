@@ -1,8 +1,5 @@
 import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import { gsap } from '../lib/gsap'
 
 interface ProjectItem {
   date: string
@@ -28,14 +25,14 @@ const PROJECTS: ProjectItem[] = [
   },
   {
     date: '2026',
-    context: 'SYSTEMS / RUST',
-    title: 'Remote SSH Terminal Platform',
+    context: 'SYSTEMS / RUST / NATIVE DESKTOP',
+    title: 'Oxidite — Native Terminal Multiplexer',
     summary:
-      'Built a browser and mobile terminal whose local and SSH sessions live on a Rust server, so shells keep running when a client disconnects or changes devices. Designed a resumable binary WebSocket protocol with byte offsets, an 8 MiB replay buffer, screen-repaint snapshots, and backpressure for slow clients. Integrated native SSH with host-key verification, reconnect backoff, and tmux reattachment. ',
+      'Built a cross-platform native terminal app for Windows, macOS, and Linux where shells are owned by a small local Rust server (oxidited) and keep running when you close the window or lose your connection. Implemented portable PTY hosting, VT/ANSI parsing, damage-tracked terminal grids, and a custom wgpu + glyphon GPU renderer with split panes, tabs, a file browser, Markdown preview, and Git review, staging, and commits. Supports local and SSH (with optional tmux) sessions, shell profiles including PowerShell, WSL, Bash, Zsh, and Fish, plus AI coding tool activity detection. ',
     highlight:
-      'Secured access with Argon2id-hashed device tokens, one-time pairing, and origin checks; added PostgreSQL lease-based multi-node failover with fencing tokens.',
-    tags: ['Rust', 'Tokio', 'Axum', 'WebSockets', 'TypeScript', 'xterm.js', 'PostgreSQL'],
-    href: 'https://github.com/akashmansingh',
+      'Private and secure by default: loopback-only 127.0.0.1:3030 listener, token-authenticated clients, TLS required for any non-loopback bind, no telemetry or keystroke logging, and near-zero idle CPU via on-demand redraws.',
+    tags: ['Rust', 'Tokio', 'wgpu', 'winit', 'PTY', 'SSH', 'PostgreSQL'],
+    href: 'https://github.com/akashmansingh/Oxidite/tree/feat/native-desktop-app',
   },
   {
     date: '2026',

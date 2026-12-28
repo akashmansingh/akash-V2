@@ -1,5 +1,21 @@
 import { useEffect, useRef } from 'react'
-import * as THREE from 'three'
+import {
+  BufferAttribute,
+  BufferGeometry,
+  Clock,
+  FogExp2,
+  IcosahedronGeometry,
+  LineBasicMaterial,
+  LineSegments,
+  PerspectiveCamera,
+  Points,
+  PointsMaterial,
+  Scene,
+  WebGLRenderer,
+  WireframeGeometry,
+} from 'three'
+
+const FRAME_INTERVAL = 1000 / 30
 
 export default function ThreeBackground() {
   const containerRef = useRef<HTMLDivElement | null>(null)
@@ -10,10 +26,23 @@ export default function ThreeBackground() {
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    const scene = new THREE.Scene()
-    scene.fog = new THREE.FogExp2(0x000000, 0.048)
+    let renderer: WebGLRenderer
+    try {
+      renderer = new WebGLRenderer({
+        antialias: false,
+        alpha: true,
+        powerPreference: 'low-power',
+      })
+    } catch {
+      // WebGL unavailable or blocked — the pitch-black CSS background is enough.
+      return
+    }
 
-    const camera = new THREE.PerspectiveCamera(
+    const pixelRatio = () => Math.min(window.devicePixelRatio || 1, 1.5)
+    const scene = new Scene()
+    scene.fog = new FogExp2(0x000000, 0.048)
+
+    const camera = new PerspectiveCamera(
       52,
       window.innerWidth / window.innerHeight,
       0.1,
@@ -21,18 +50,13 @@ export default function ThreeBackground() {
     )
     camera.position.z = 14
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance',
-    })
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75))
+    renderer.setPixelRatio(pixelRatio())
     renderer.setSize(window.innerWidth, window.innerHeight)
     renderer.setClearColor(0x000000, 0)
     container.appendChild(renderer.domElement)
 
-    // Subtle monochrome depth starfield
-    const particleCount = 1000
+    // Subtle monochrome depth starfield (lighter on small screens)
+    const particleCount = window.innerWidth < 768 ? 450 : 1000
     const positions = new Float32Array(particleCount * 3)
     for (let i = 0; i < particleCount; i++) {
       const i3 = i * 3
@@ -41,10 +65,10 @@ export default function ThreeBackground() {
       positions[i3 + 2] = (Math.random() - 0.5) * 22
     }
 
-    const particleGeo = new THREE.BufferGeometry()
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+    const particleGeo = new BufferGeometry()
+    particleGeo.setAttribute('position', new BufferAttribute(positions, 3))
 
-    const particleMat = new THREE.PointsMaterial({
+    const particleMat = new PointsMaterial({
       color: 0xe4e4e7,
       size: 0.042,
       transparent: true,
@@ -52,25 +76,27 @@ export default function ThreeBackground() {
       depthWrite: false,
     })
 
-    const particles = new THREE.Points(particleGeo, particleMat)
+    const particles = new Points(particleGeo, particleMat)
     scene.add(particles)
 
     // Subtle rotating geometric wireframe
-    const ringGeo = new THREE.IcosahedronGeometry(4.2, 2)
-    const ringWire = new THREE.WireframeGeometry(ringGeo)
-    const ringMat = new THREE.LineBasicMaterial({
+    const ringGeo = new IcosahedronGeometry(4.2, 2)
+    const ringWire = new WireframeGeometry(ringGeo)
+    const ringMat = new LineBasicMaterial({
       color: 0xffffff,
       transparent: true,
       opacity: 0.045,
     })
-    const wireframe = new THREE.LineSegments(ringWire, ringMat)
+    const wireframe = new LineSegments(ringWire, ringMat)
     wireframe.position.set(0, 0, -4)
     scene.add(wireframe)
 
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
     let scrollProgress = 0
     let rafId: number | null = null
-    const clock = new THREE.Clock()
+    let lastFrame = 0
+    let resizeTimer: number | null = null
+    const clock = new Clock()
 
     const onPointerMove = (e: PointerEvent) => {
       pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2
@@ -83,16 +109,22 @@ export default function ThreeBackground() {
     }
 
     const onResize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight
-      camera.updateProjectionMatrix()
-      renderer.setSize(window.innerWidth, window.innerHeight)
+      if (resizeTimer !== null) window.clearTimeout(resizeTimer)
+      resizeTimer = window.setTimeout(() => {
+        resizeTimer = null
+        camera.aspect = window.innerWidth / window.innerHeight
+        camera.updateProjectionMatrix()
+        renderer.setPixelRatio(pixelRatio())
+        renderer.setSize(window.innerWidth, window.innerHeight)
+        if (reduced) renderFrame()
+      }, 150)
     }
 
     const renderFrame = () => {
       const elapsed = clock.getElapsedTime()
 
-      pointer.x += (pointer.tx - pointer.x) * 0.04
-      pointer.y += (pointer.ty - pointer.y) * 0.04
+      pointer.x += (pointer.tx - pointer.x) * 0.08
+      pointer.y += (pointer.ty - pointer.y) * 0.08
 
       particles.rotation.y = elapsed * 0.015 + scrollProgress * 0.7
       particles.rotation.x = scrollProgress * 0.25 + pointer.y * 0.06
@@ -109,9 +141,11 @@ export default function ThreeBackground() {
       renderer.render(scene, camera)
     }
 
-    const animate = () => {
-      renderFrame()
+    const animate = (now: number) => {
       rafId = requestAnimationFrame(animate)
+      if (now - lastFrame < FRAME_INTERVAL) return
+      lastFrame = now
+      renderFrame()
     }
 
     const onVisibility = () => {
@@ -121,24 +155,25 @@ export default function ThreeBackground() {
           rafId = null
         }
       } else if (!reduced && rafId === null) {
-        animate()
+        rafId = requestAnimationFrame(animate)
       }
     }
 
     window.addEventListener('pointermove', onPointerMove, { passive: true })
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onResize)
+    window.addEventListener('resize', onResize, { passive: true })
     document.addEventListener('visibilitychange', onVisibility)
 
     onScroll()
     if (reduced) {
       renderFrame()
     } else {
-      animate()
+      rafId = requestAnimationFrame(animate)
     }
 
     return () => {
       if (rafId !== null) cancelAnimationFrame(rafId)
+      if (resizeTimer !== null) window.clearTimeout(resizeTimer)
       window.removeEventListener('pointermove', onPointerMove)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
@@ -150,6 +185,7 @@ export default function ThreeBackground() {
       ringWire.dispose()
       ringMat.dispose()
       renderer.dispose()
+      renderer.forceContextLoss()
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement)
       }

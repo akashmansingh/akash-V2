@@ -1,7 +1,9 @@
+import { Suspense, lazy } from 'react'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import ProgressBar from './components/ProgressBar'
-import ThreeBackground from './components/ThreeBackground'
 import Nav from './components/Nav'
+
+const ThreeBackground = lazy(() => import('./components/ThreeBackground'))
 import Hero from './components/Hero'
 import ExpandingFrame from './components/ExpandingFrame'
 import ExperienceSection from './components/ExperienceSection'
@@ -16,7 +18,9 @@ export default function App() {
   return (
     <>
       <ProgressBar />
-      <ThreeBackground />
+      <Suspense fallback={null}>
+        <ThreeBackground />
+      </Suspense>
       <Nav />
       <Hero />
       <main>
