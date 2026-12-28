@@ -1,14 +1,25 @@
 import { useReveal } from '../hooks/useReveal'
 import SectionHeader from './SectionHeader'
 
-const groups = [
+interface SkillChip {
+  n: string
+  hot?: boolean
+  faint?: boolean
+}
+
+interface SkillGroup {
+  label: string
+  chips: SkillChip[]
+}
+
+const groups: SkillGroup[] = [
   { label: 'languages',  chips: [{ n:'Python',hot:true},{n:'C++',hot:true},{n:'JavaScript'},{n:'TypeScript'},{n:'HTML/CSS'}] },
   { label: 'frameworks', chips: [{ n:'React',hot:true},{n:'Node.js'},{n:'Express.js'},{n:'REST API'}] },
   { label: 'libraries',  chips: [{ n:'Pandas'},{n:'NumPy'},{n:'Matplotlib'}] },
   { label: 'tools',      chips: [{ n:'Git'},{n:'GitHub'},{n:'VS Code'},{n:'PyCharm',faint:true}] },
 ]
 
-function SkillRow({ label, chips, stagger }) {
+function SkillRow({ label, chips, stagger }: SkillGroup & { stagger: number }) {
   const ref = useReveal()
   return (
     <div ref={ref} className={`reveal-el skill-row stagger-${stagger}`}>

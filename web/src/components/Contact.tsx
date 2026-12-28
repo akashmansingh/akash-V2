@@ -18,10 +18,10 @@ export default function Contact() {
             {[
               { href: 'mailto:[YOUR EMAIL]', label: '[your.email@example.com]' },
               { href: 'https://www.linkedin.com/in/akash-mansingh-6092342b4', label: 'LinkedIn', ext: true },
-              { href: 'https://github.com/theRiddler9', label: 'GitHub', ext: true },
+              { href: 'https://github.com/akashmansingh', label: 'GitHub', ext: true },
             ].map(({ href, label, ext }, i, arr) => (
               <span key={label} style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-                <a href={href} {...(ext ? { target: '_blank', rel: 'noopener' } : {})}
+                <a href={href} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   style={{ color: 'var(--color-ink)' }}
                   onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
                   onMouseLeave={e => e.currentTarget.style.color = 'var(--color-ink)'}

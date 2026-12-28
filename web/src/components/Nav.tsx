@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties, type MouseEvent } from 'react'
 
 const NAV_LINKS = [
   { href: '#about', label: 'About' },
@@ -31,16 +31,21 @@ export default function Nav() {
     return () => obs.disconnect()
   }, [])
 
-  const scrollTo = (e, href) => {
+  const scrollTo = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
     setMenuOpen(false)
+    if (href === '#top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      history.replaceState(null, '', '#top')
+      return
+    }
     const target = document.querySelector(href)
     if (!target) return
     window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' })
     history.replaceState(null, '', href)
   }
 
-  const navStyle = {
+  const navStyle: CSSProperties = {
     position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
     background: 'rgba(10,12,18,0.75)',
     backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)',
@@ -88,7 +93,7 @@ export default function Nav() {
         </ul>
 
         {/* hamburger */}
-        <button onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen}
+        <button type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen}
           style={{
             display: 'none', marginLeft: 'auto', background: 'none',
             border: '1px solid var(--color-line)', borderRadius: 3,
@@ -117,7 +122,7 @@ export default function Nav() {
           background: 'var(--color-bg-alt)',
           borderBottom: '1px solid var(--color-line)',
         }}>
-          <ul style={{ listStyle: 'none', padding: '8px 48px 16px' }}>
+          <ul style={{ listStyle: 'none', padding: '8px 24px 16px' }}>
             {NAV_LINKS.map(({ href, label }) => (
               <li key={href}>
                 <a href={href} onClick={e => scrollTo(e, href)} style={{

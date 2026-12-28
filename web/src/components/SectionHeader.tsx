@@ -1,9 +1,14 @@
 import { useEffect, useRef } from 'react'
 import { useReveal } from '../hooks/useReveal'
 
-export default function SectionHeader({ number, title }) {
-  const titleRef = useReveal()
-  const wrapRef = useRef(null)
+interface SectionHeaderProps {
+  number: string
+  title: string
+}
+
+export default function SectionHeader({ number, title }: SectionHeaderProps) {
+  const titleRef = useReveal<HTMLHeadingElement>()
+  const wrapRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     const el = wrapRef.current

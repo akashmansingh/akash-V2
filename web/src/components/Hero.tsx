@@ -1,33 +1,35 @@
 import { useReveal } from '../hooks/useReveal'
 
-const statusRows = [
+const statusRows: Array<{ k: string; v: string; ok?: boolean }> = [
   { k: 'status',    v: '● online', ok: true },
   { k: 'stack',     v: 'Python · React · Node · PostgreSQL' },
-  { k: 'currently', v: 'B.Tech @ VIT · Year 1' },
+  { k: 'currently', v: 'B.Tech @ VIT · Year 2' },
   { k: 'open to',   v: 'internships · collaborations' },
 ]
 
 export default function Hero() {
-  const r1 = useReveal(), r2 = useReveal(), r3 = useReveal()
-  const r4 = useReveal(), r5 = useReveal(), r6 = useReveal()
+  const r1 = useReveal<HTMLParagraphElement>()
+  const r2 = useReveal<HTMLHeadingElement>()
+  const r3 = useReveal<HTMLParagraphElement>()
+  const r6 = useReveal<HTMLElement>()
 
-  const scrollTo = (id) => {
+  const scrollTo = (id: string) => {
     const t = document.querySelector(id)
     if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' })
   }
 
   return (
-    <header className="hero-section">
+    <header id="top" className="hero-section">
       <div className="wrap" style={{ position: 'relative' }}>
         {/* corner brackets */}
-        <span aria-hidden="true" style={{
-          position: 'absolute', top: 0, left: 48,
+        <span aria-hidden="true" className="left-12 max-sm:left-6" style={{
+          position: 'absolute', top: 0,
           width: 22, height: 22, opacity: 0.9, pointerEvents: 'none',
           borderTop: '1px solid var(--color-line-strong)',
           borderLeft: '1px solid var(--color-line-strong)',
         }} />
-        <span aria-hidden="true" style={{
-          position: 'absolute', top: 0, right: 48,
+        <span aria-hidden="true" className="right-12 max-sm:right-6" style={{
+          position: 'absolute', top: 0,
           width: 22, height: 22, opacity: 0.9, pointerEvents: 'none',
           borderTop: '1px solid var(--color-line-strong)',
           borderRight: '1px solid var(--color-line-strong)',
@@ -53,17 +55,17 @@ export default function Hero() {
           {' '}at the intersection of software and electronics — from REST APIs and web apps to research tooling.
         </p>
 
-        <div ref={r4} style={{
+        <div style={{
           display: 'flex', flexWrap: 'wrap', gap: '10px 24px',
           fontFamily: 'var(--font-mono)', fontSize: '0.85rem', marginBottom: 36,
         }}>
           {[
             { href: 'mailto:[YOUR EMAIL]', label: '[your.email@example.com]' },
             { href: 'https://www.linkedin.com/in/akash-mansingh-6092342b4', label: 'linkedin.com/in/akash-mansingh', ext: true },
-            { href: 'https://github.com/theRiddler9', label: 'github.com/theRiddler9', ext: true },
+            { href: 'https://github.com/akashmansingh', label: 'github.com/akashmansingh', ext: true },
           ].map(({ href, label, ext }, i, arr) => (
             <span key={label} style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-              <a href={href} {...(ext ? { target: '_blank', rel: 'noopener' } : {})}
+              <a href={href} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 style={{ color: 'var(--color-ink)' }}
                 onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
                 onMouseLeave={e => e.currentTarget.style.color = 'var(--color-ink)'}
@@ -73,7 +75,7 @@ export default function Hero() {
           ))}
         </div>
 
-        <div ref={r5} style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginBottom: 64 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginBottom: 64 }}>
           <a className="btn primary" href="#work"
             onClick={e => { e.preventDefault(); scrollTo('#work') }}>
             View work

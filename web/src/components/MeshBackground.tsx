@@ -1,20 +1,31 @@
 import { useEffect, useRef } from 'react'
 
+interface MeshNode {
+  x: number
+  y: number
+  vx: number
+  vy: number
+  r: number
+}
+
 export default function MeshBackground() {
-  const canvasRef = useRef(null)
+  const canvasRef = useRef<HTMLCanvasElement | null>(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
     const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    const context = ctx
+
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let W = 0, H = 0
     const dpr = Math.min(2, window.devicePixelRatio || 1)
-    let nodes = []
+    let nodes: MeshNode[] = []
     const mouse = { x: -9999, y: -9999 }
     const LINK_DIST = 150
     const MOUSE_DIST = 190
-    let raf = null
+    let raf: number | null = null
 
     function makeNodes() {
       const count = Math.max(24, Math.min(90, Math.round((W * H) / 22000)))
@@ -28,13 +39,14 @@ export default function MeshBackground() {
     }
 
     function resize() {
+      if (!canvas) return
       W = window.innerWidth
       H = window.innerHeight
       canvas.width = Math.round(W * dpr)
       canvas.height = Math.round(H * dpr)
       canvas.style.width = W + 'px'
       canvas.style.height = H + 'px'
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      context.setTransform(dpr, 0, 0, dpr, 0, 0)
       makeNodes()
     }
 
@@ -50,7 +62,7 @@ export default function MeshBackground() {
     }
 
     function draw() {
-      ctx.clearRect(0, 0, W, H)
+      context.clearRect(0, 0, W, H)
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i]
         for (let j = i + 1; j < nodes.length; j++) {
@@ -58,32 +70,35 @@ export default function MeshBackground() {
           const dx = a.x - b.x, dy = a.y - b.y
           const d = Math.sqrt(dx * dx + dy * dy)
           if (d < LINK_DIST) {
-            ctx.strokeStyle = `rgba(95,227,214,${((1 - d / LINK_DIST) * 0.16).toFixed(3)})`
-            ctx.lineWidth = 1
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke()
+            context.strokeStyle = `rgba(95,227,214,${((1 - d / LINK_DIST) * 0.16).toFixed(3)})`
+            context.lineWidth = 1
+            context.beginPath(); context.moveTo(a.x, a.y); context.lineTo(b.x, b.y); context.stroke()
           }
         }
         const mdx = a.x - mouse.x, mdy = a.y - mouse.y
         const md = Math.sqrt(mdx * mdx + mdy * mdy)
         if (md < MOUSE_DIST) {
-          ctx.strokeStyle = `rgba(255,180,84,${((1 - md / MOUSE_DIST) * 0.35).toFixed(3)})`
-          ctx.lineWidth = 1
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke()
+          context.strokeStyle = `rgba(255,180,84,${((1 - md / MOUSE_DIST) * 0.35).toFixed(3)})`
+          context.lineWidth = 1
+          context.beginPath(); context.moveTo(a.x, a.y); context.lineTo(mouse.x, mouse.y); context.stroke()
         }
       }
       for (const n of nodes) {
-        ctx.fillStyle = 'rgba(95,227,214,0.55)'
-        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill()
+        context.fillStyle = 'rgba(95,227,214,0.55)'
+        context.beginPath(); context.arc(n.x, n.y, n.r, 0, Math.PI * 2); context.fill()
       }
     }
 
     function loop() { step(); draw(); raf = requestAnimationFrame(loop) }
 
-    const onMouseMove = (e) => { mouse.x = e.clientX; mouse.y = e.clientY }
+    const onMouseMove = (e: MouseEvent) => { mouse.x = e.clientX; mouse.y = e.clientY }
     const onMouseLeave = () => { mouse.x = -9999; mouse.y = -9999 }
     const onVisibility = () => {
-      if (document.hidden) { cancelAnimationFrame(raf); raf = null }
-      else if (!raf) loop()
+      if (document.hidden) {
+        if (raf !== null) { cancelAnimationFrame(raf); raf = null }
+      } else if (!reduced && raf === null) {
+        loop()
+      }
     }
 
     resize()
@@ -95,7 +110,7 @@ export default function MeshBackground() {
     if (reduced) { draw() } else { loop() }
 
     return () => {
-      cancelAnimationFrame(raf)
+      if (raf !== null) cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
       window.removeEventListener('mousemove', onMouseMove)
       window.removeEventListener('mouseleave', onMouseLeave)
